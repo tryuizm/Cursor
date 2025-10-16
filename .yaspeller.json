@@ -1,0 +1,6 @@
+{
+  "language": "ru",
+  "ignoreUppercase": true,
+  "ignoreUrls": true,
+  "dictionary": ["Cursor", "CLI", "RFC", "CI", "SLO", "TTL"]
+}

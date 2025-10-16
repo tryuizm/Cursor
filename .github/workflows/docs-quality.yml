@@ -1,0 +1,32 @@
+name: docs-quality
+on:
+  pull_request:
+    paths: ["**/*.md"]
+  push:
+    branches: ["main"]
+    paths: ["**/*.md"]
+jobs:
+  markdownlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+            !**/node_modules/**
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  spelling-ru:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -g yaspeller
+      - run: yaspeller --only-errors --ignore-uppercase --dictionary .yaspeller.json "docs/**/*.md" "**/*.md"

@@ -1,0 +1,4 @@
+# Ветки/пути → ревьюеры по умолчанию
+/docs/                  @org/docs-team
+/scripts/               @org/devops
+**/*.md                 @org/docs-team

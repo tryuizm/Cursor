@@ -1,0 +1,4 @@
+exclude = ["^mailto:", "^tel:"]
+excluded_paths = ["node_modules", "dist", "build"]
+max_retries = 2
+user_agent = "docs-link-checker"
